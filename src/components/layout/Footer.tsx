@@ -16,7 +16,7 @@ export default function Footer() {
   const { contact } = brand;
   return (
     <footer className="bg-navy text-white/75">
-      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
+      <Container className="grid gap-8 py-10 sm:gap-12 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">{brand.shortDescription}</p>

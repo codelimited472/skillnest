@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import {
   FocusStrip, AboutSnippet, ProgramsGrid, Methodology, Formats,
-  WhyChoose, Instructors, Assessment, CtaBand,
+  WhyChoose, Instructors, Assessment, ContactSection, CtaBand,
 } from "@/components/sections/HomeSections";
 
 export const metadata: Metadata = {
@@ -24,6 +24,7 @@ export default function Home() {
       <WhyChoose />
       <Instructors />
       <Assessment />
+      <ContactSection />
       <CtaBand />
     </>
   );

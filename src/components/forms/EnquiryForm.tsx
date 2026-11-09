@@ -16,7 +16,7 @@ import { programs } from "@/data/programs";
 type Status = "idle" | "submitting" | "success" | "not_configured" | "error";
 
 const inputCls =
-  "mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-3 text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25 aria-[invalid=true]:border-red-600";
+  "mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 sm:py-3 text-base sm:text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25 aria-[invalid=true]:border-red-600";
 
 export default function EnquiryForm({
   variant,

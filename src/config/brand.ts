@@ -38,15 +38,14 @@ export const brand = {
 } as const;
 
 export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Programs", href: "/programs" },
-  { label: "Our Approach", href: "/approach" },
-  { label: "For Colleges", href: "/for-colleges" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/#about" },
+  { label: "Our Approach", href: "/#approach" },
+  { label: "For Colleges", href: "/#for-colleges" },
+  { label: "Contact Us", href: "/#contact" },
 ] as const;
 
-export const primaryCta = { label: "Partner With Us", href: "/for-colleges#enquiry" };
+export const primaryCta = { label: "Partner With Us", href: "/#contact" };
 
 export const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },

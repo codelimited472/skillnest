@@ -16,10 +16,18 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export default function Logo({ onDark = false }: { onDark?: boolean }) {
+export default function Logo({
+  onDark = false,
+  href = "/",
+  onClick,
+}: {
+  onDark?: boolean;
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
   const { main, accent } = brand.wordmark;
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${brand.name} – home`}>
+    <Link href={href} onClick={onClick} className="inline-flex items-center gap-2.5" aria-label={`${brand.name} – home`}>
       <LogoMark />
       <span className={`font-display text-[1.35rem] font-bold tracking-tight ${onDark ? "text-white" : "text-navy"}`}>
         {main}

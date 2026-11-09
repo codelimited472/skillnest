@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outlineLight";
@@ -17,16 +20,42 @@ export default function Button({
   variant = "primary",
   arrow = false,
   className = "",
+  onClick,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: Variant;
   arrow?: boolean;
   className?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const pathname = usePathname();
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onClick) onClick(e);
+    if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      const isCurrentPage = !path || path === "/" ? pathname === "/" : pathname === path;
+      if (isCurrentPage && hash) {
+        e.preventDefault();
+        if (hash === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.history.pushState(null, "", "/");
+        } else {
+          const el = document.getElementById(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+            window.history.pushState(null, "", `#${hash}`);
+          }
+        }
+      }
+    }
+  };
+
   return (
     <Link
       href={href}
+      onClick={handleClick}
       className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[0.95rem] font-semibold transition-colors duration-200 ${styles[variant]} ${className}`}
     >
       {children}

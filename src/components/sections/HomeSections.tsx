@@ -1,28 +1,34 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
-import Icon from "@/components/ui/Icon";
+import Icon, { type UiIconName } from "@/components/ui/Icon";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
-import { focusAreas, methodology, formats, whyChoose, instructorPillars } from "@/data/content";
+import { focusAreas, methodology, formats, whyChoose, instructorPillars, assessmentSteps } from "@/data/content";
 import { programs } from "@/data/programs";
 import Link from "next/link";
 import Dashboard from "./Dashboard";
-import { assessmentSteps } from "@/data/content";
+import EnquiryForm from "@/components/forms/EnquiryForm";
+import { brand } from "@/config/brand";
 
 export function FocusStrip() {
   return (
     <section aria-labelledby="focus-heading" className="border-b border-line bg-white">
-      <Container className="py-10">
+      <Container className="py-8 sm:py-10">
         <h2 id="focus-heading" className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           Where we work with institutions
         </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-line">
-          {focusAreas.map((a) => (
-            <li key={a.label} className="flex flex-col items-center gap-3 px-3 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal-dark">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-line">
+          {focusAreas.map((a, i) => (
+            <li
+              key={a.label}
+              className={`flex flex-col items-center gap-2.5 p-2 sm:px-3 text-center ${
+                i === 4 ? "col-span-2 sm:col-span-1" : ""
+              }`}
+            >
+              <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-teal/10 text-teal-dark">
                 <Icon name={a.icon} className="h-5 w-5" />
               </span>
-              <span className="text-sm font-semibold text-navy">{a.label}</span>
+              <span className="text-xs sm:text-sm font-semibold text-navy">{a.label}</span>
             </li>
           ))}
         </ul>
@@ -33,11 +39,11 @@ export function FocusStrip() {
 
 export function AboutSnippet() {
   return (
-    <Section tone="surface">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <Section id="about" tone="surface">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg shadow-navy/5">
               <Image
                 src="/images/classroom.jpg"
                 alt="Students working together on laptops and notebooks in a practical training workshop"
@@ -46,7 +52,7 @@ export function AboutSnippet() {
                 className="object-cover"
               />
             </div>
-            <div aria-hidden="true" className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-2xl bg-teal/15" />
+            <div aria-hidden="true" className="absolute -bottom-2.5 -right-2.5 sm:-bottom-4 sm:-right-4 -z-10 h-full w-full rounded-2xl bg-teal/15" />
           </div>
         </Reveal>
         <div>
@@ -55,7 +61,7 @@ export function AboutSnippet() {
             title="Transforming Academic Potential Into Professional Readiness."
           />
           <Reveal delay={0.08}>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
+            <div className="mt-4 sm:mt-6 space-y-3 sm:space-y-4 text-sm sm:text-base leading-relaxed text-muted">
               <p>
                 Graduates often leave college with strong subject knowledge but little preparation for the way
                 employers actually recruit: timed aptitude tests, coding rounds, group discussions and interviews.
@@ -66,8 +72,8 @@ export function AboutSnippet() {
                 the results back to management and the placement cell.
               </p>
             </div>
-            <div className="mt-8">
-              <Button href="/about" variant="secondary" arrow>More about us</Button>
+            <div className="mt-6 sm:mt-8">
+              <Button href="/about" variant="secondary" arrow className="w-full sm:w-auto">More about us</Button>
             </div>
           </Reveal>
         </div>
@@ -85,34 +91,33 @@ export function ProgramsGrid() {
           title="Modular programs for every stage of placement preparation"
           text="Colleges choose the modules they need. Each can be combined, sequenced and scaled to the batch."
         />
-        <Reveal><Button href="/programs" variant="secondary" arrow>View program details</Button></Reveal>
       </div>
 
-      <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 sm:mt-12 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {programs.map((p, i) => (
           <li key={p.slug}>
             <Reveal delay={(i % 3) * 0.07} className="h-full">
               <Link
                 href={`/programs#${p.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-xl hover:shadow-navy/5"
+                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-xl hover:shadow-navy/5"
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-teal-light">
-                    <Icon name={p.icon} className="h-6 w-6" />
+                  <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-navy text-teal-light">
+                    <Icon name={p.icon} className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
                   <span className="font-display text-sm font-semibold text-line">0{i + 1}</span>
                 </div>
-                <h3 className="mt-6 text-xl font-bold text-navy">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${p.title} topics`}>
+                <h3 className="mt-5 sm:mt-6 text-lg sm:text-xl font-bold text-navy">{p.title}</h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted">{p.summary}</p>
+                <ul className="mt-4 sm:mt-5 flex flex-wrap gap-1.5 sm:gap-2" aria-label={`${p.title} topics`}>
                   {p.topics.slice(0, 4).map((t) => (
-                    <li key={t} className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink/80">{t}</li>
+                    <li key={t} className="rounded-full bg-surface px-2.5 sm:px-3 py-1 text-xs font-medium text-ink/80">{t}</li>
                   ))}
                   {p.topics.length > 4 && (
                     <li className="rounded-full px-1 py-1 text-xs font-medium text-teal-dark">+{p.topics.length - 4} more</li>
                   )}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-teal-dark">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 sm:pt-6 text-xs sm:text-sm font-semibold text-teal-dark">
                   Topics & outcomes
                   <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -121,7 +126,7 @@ export function ProgramsGrid() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-sm text-muted">
+      <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-muted">
         Need a subject that isn&apos;t listed? Programs are modular – tell us what your students need.
       </p>
     </Section>
@@ -130,25 +135,25 @@ export function ProgramsGrid() {
 
 export function Methodology() {
   return (
-    <Section tone="surface">
+    <Section id="approach" tone="surface">
       <SectionHeading
         eyebrow="Our Training Methodology"
         title="Seven steps from requirement to report"
         text="Every engagement follows the same disciplined process, so colleges know what happens, when, and what they will receive."
         align="center"
       />
-      <ol className="relative mx-auto mt-14 max-w-4xl">
-        <div aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-px bg-teal/30 md:left-1/2" />
+      <ol className="relative mx-auto mt-10 sm:mt-14 max-w-4xl">
+        <div aria-hidden="true" className="absolute bottom-4 left-4 sm:left-5 top-4 w-px bg-teal/30 md:left-1/2" />
         {methodology.map((s, i) => {
           const right = i % 2 === 1;
           return (
-            <li key={s.title} className="relative pb-10 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
-              <span className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white ring-4 ring-surface md:left-1/2 md:-translate-x-1/2">
+            <li key={s.title} className="relative pb-7 pl-12 sm:pb-10 sm:pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
+              <span className="absolute left-0 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-navy font-display text-xs sm:text-sm font-bold text-white ring-4 ring-surface md:left-1/2 md:-translate-x-1/2">
                 {i + 1}
               </span>
               <Reveal className={`md:col-span-1 ${right ? "md:col-start-2" : "md:text-right"}`}>
-                <h3 className="text-lg font-bold text-navy">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
+                <h3 className="text-base sm:text-lg font-bold text-navy">{s.title}</h3>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted">{s.text}</p>
               </Reveal>
             </li>
           );
@@ -160,8 +165,8 @@ export function Methodology() {
 
 export function Formats() {
   return (
-    <Section tone="navy">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <Section id="for-colleges" tone="navy">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <SectionHeading
             onDark
@@ -170,19 +175,21 @@ export function Formats() {
             text="Programs are customized around your academic calendar, student levels and institutional requirements. The formats below are starting points, not fixed packages."
           />
           <Reveal delay={0.1}>
-            <div className="mt-8"><Button href="/for-colleges#enquiry" variant="light" arrow>Request a Training Proposal</Button></div>
+            <div className="mt-6 sm:mt-8">
+              <Button href="#contact" variant="light" arrow className="w-full sm:w-auto">Request a Training Proposal</Button>
+            </div>
           </Reveal>
         </div>
         <ul className="divide-y divide-white/15 border-y border-white/15">
           {formats.map((f) => (
             <li key={f.title}>
-              <Reveal className="flex gap-5 py-6">
-                <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal-light">
+              <Reveal className="flex gap-4 sm:gap-5 py-4 sm:py-6">
+                <span className="mt-0.5 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal-light">
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold text-white">{f.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/70">{f.detail}</p>
+                  <h3 className="text-base sm:text-lg font-semibold text-white">{f.title}</h3>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-white/70">{f.detail}</p>
                 </div>
               </Reveal>
             </li>
@@ -195,17 +202,35 @@ export function Formats() {
 
 export function WhyChoose() {
   return (
-    <Section>
-      <SectionHeading eyebrow="Why Choose Skillnest?" title="Built around what placement cells actually need" />
-      <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <Section tone="surface" id="why-choose">
+      <SectionHeading
+        eyebrow="Why Choose Skillnest?"
+        title="Built around what placement cells actually need"
+        text="We act as a dedicated partner to your institution's placement cell, delivering structured preparation that produces measurable campus hiring outcomes."
+        align="center"
+      />
+      <ul className="mt-8 sm:mt-12 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {whyChoose.map((w, i) => (
-          <li key={w.title}>
-            <Reveal delay={(i % 4) * 0.06}>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-teal/30 bg-teal/10 text-teal-dark">
-                <Icon name={w.icon} className="h-5 w-5" />
-              </span>
-              <h3 className="mt-4 text-base font-bold text-navy">{w.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{w.text}</p>
+          <li key={w.title} className="h-full">
+            <Reveal delay={(i % 4) * 0.05} className="h-full">
+              <div className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-navy/5">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal-dark transition-colors duration-300 group-hover:bg-navy group-hover:text-teal-light">
+                      <Icon name={w.icon} className="h-5 w-5" />
+                    </span>
+                    <span className="font-display text-xs font-bold text-muted/50 transition-colors group-hover:text-teal-dark">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-navy transition-colors group-hover:text-teal-dark">
+                    {w.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted">
+                    {w.text}
+                  </p>
+                </div>
+              </div>
             </Reveal>
           </li>
         ))}
@@ -216,10 +241,10 @@ export function WhyChoose() {
 
 export function Instructors() {
   return (
-    <Section tone="surface">
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+    <Section tone="white">
+      <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl lg:max-h-[600px]">
+          <div className="relative aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-2xl lg:max-h-[600px] shadow-lg shadow-navy/5">
             <Image
               src="/images/instructor.jpg"
               alt="A trainer leading an interactive session with college students"
@@ -228,7 +253,6 @@ export function Instructors() {
               className="object-cover object-center"
             />
           </div>
-          <p className="mt-2 text-xs text-muted">Illustrative image – not a Skillnest instructor profile.</p>
         </Reveal>
         <div>
           <SectionHeading
@@ -236,22 +260,22 @@ export function Instructors() {
             title="Subject-matter experts, held to one standard"
             text="Skillnest works with experienced subject-matter experts and industry professionals who deliver specialized training programs under a common curriculum and quality framework."
           />
-          <ul className="mt-8 space-y-5">
+          <ul className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
             {instructorPillars.map((p) => (
               <li key={p.title}>
-                <Reveal className="flex gap-4">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-teal-dark shadow-sm ring-1 ring-line">
-                    <Icon name={p.icon} className="h-5 w-5" />
+                <Reveal className="flex gap-3.5 sm:gap-4">
+                  <span className="mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-teal-dark shadow-xs ring-1 ring-line">
+                    <Icon name={p.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <div>
-                    <h3 className="font-bold text-navy">{p.title}</h3>
-                    <p className="text-sm text-muted">{p.text}</p>
+                    <h3 className="text-sm sm:text-base font-bold text-navy">{p.title}</h3>
+                    <p className="text-xs sm:text-sm text-muted">{p.text}</p>
                   </div>
                 </Reveal>
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-lg border border-dashed border-navy/25 p-4 text-sm text-muted">
+          <p className="mt-6 sm:mt-8 rounded-lg border border-dashed border-navy/25 p-3.5 sm:p-4 text-xs sm:text-sm text-muted">
             <strong className="text-navy">[Placeholder]</strong> Instructor profiles and credentials will be added here once instructors are onboarded.
           </p>
         </div>
@@ -262,28 +286,88 @@ export function Instructors() {
 
 export function Assessment() {
   return (
-    <Section id="assessment">
-      <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-        <div>
+    <Section id="assessment" className="overflow-hidden">
+      <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 min-w-0">
+        <div className="min-w-0">
           <SectionHeading
             eyebrow="Assessment and Performance Tracking"
             title="Improvement you can measure, not just claim"
             text="Every batch is assessed before, during and after training, so management can see exactly where students started and how far they have come."
           />
-          <ol className="mt-8 space-y-4">
+          <ol className="mt-6 sm:mt-8 space-y-3 sm:space-y-3.5">
             {assessmentSteps.map((s, i) => (
               <li key={s.title}>
-                <Reveal className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal/10 font-display text-sm font-bold text-teal-dark">{i + 1}</span>
-                  <p className="text-sm leading-relaxed text-muted">
-                    <strong className="text-navy">{s.title}.</strong> {s.text}
-                  </p>
+                <Reveal className="flex gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-xl border border-line/70 bg-white shadow-xs hover:border-teal/30 hover:shadow-sm transition-all">
+                  <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-teal text-white font-display text-xs sm:text-sm font-bold shadow-xs">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-navy">{s.title}</h3>
+                    <p className="mt-0.5 text-xs text-muted leading-relaxed">{s.text}</p>
+                  </div>
                 </Reveal>
               </li>
             ))}
           </ol>
         </div>
-        <Reveal><Dashboard /></Reveal>
+        <Reveal className="w-full min-w-0 overflow-hidden"><Dashboard /></Reveal>
+      </div>
+    </Section>
+  );
+}
+
+export function ContactSection() {
+  const { contact, social } = brand;
+  const rows: { icon: UiIconName; label: string; value: string; href?: string }[] = [
+    { icon: "mail", label: "Email", value: contact.email, href: contact.emailHref || undefined },
+    { icon: "phone", label: "Phone", value: contact.phone, href: contact.phoneHref || undefined },
+    { icon: "pin", label: "Location", value: contact.location },
+    { icon: "linkedin", label: "LinkedIn", value: social.linkedin ? "Follow us on LinkedIn" : "LinkedIn Profile", href: social.linkedin || undefined },
+  ];
+
+  return (
+    <Section id="contact" tone="surface">
+      <SectionHeading
+        eyebrow="Contact Us"
+        title="Let's talk about your students' placement readiness"
+        text="Send us a message or request a customized training proposal for your institution."
+        align="center"
+      />
+      <div className="mt-8 sm:mt-12 grid gap-8 lg:grid-cols-[1.25fr_0.85fr] lg:gap-16">
+        <div className="rounded-2xl border border-line bg-white p-4 sm:p-8 shadow-lg shadow-navy/5">
+          <h3 className="mb-4 sm:mb-6 text-lg sm:text-xl font-bold text-navy">Send an enquiry</h3>
+          <EnquiryForm variant="college" id="home-contact-enquiry" submitLabel="Request Training Proposal" />
+        </div>
+        <aside aria-label="Direct contact details" className="flex flex-col justify-between">
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-navy">Campus Partnerships & Enquiries</h3>
+            <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-muted">
+              Partner with Skillnest to equip your students with practical aptitude, technical problem solving, and interview confidence to clear campus placement drives.
+            </p>
+            <ul className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
+              {rows.map((r) => (
+                <li key={r.label} className="flex gap-3 sm:gap-4">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-navy text-teal-light">
+                    <Icon name={r.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </span>
+                  <div>
+                    <p className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</p>
+                    {r.href ? (
+                      <a href={r.href} className="text-xs sm:text-sm font-medium text-navy hover:text-teal-dark break-all sm:break-normal" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                        {r.value}
+                      </a>
+                    ) : (
+                      <p className="text-xs sm:text-sm font-medium text-navy">{r.value}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-6 sm:mt-8 rounded-xl border border-teal/20 bg-teal/5 p-4 sm:p-5 text-xs sm:text-sm text-muted">
+            <strong className="font-semibold text-teal-dark">For Principals & Placement Cells:</strong> We design custom modules aligned with your academic calendar, conduct baseline assessments, and provide transparent progress reports.
+          </div>
+        </aside>
       </div>
     </Section>
   );
@@ -292,14 +376,14 @@ export function Assessment() {
 export function CtaBand() {
   return (
     <section className="bg-navy text-white">
-      <Container className="relative py-16 sm:py-20">
+      <Container className="relative py-12 sm:py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Let&apos;s Build a More Employable Generation Together.</h2>
-          <p className="mt-4 text-base text-white/75 sm:text-lg">
+          <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">Let&apos;s Build a More Employable Generation Together.</h2>
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-white/75">
             Partner with Skillnest to equip your students with the skills and confidence needed to succeed in their careers.
           </p>
-          <div className="mt-8 flex justify-center">
-            <Button href="/for-colleges#enquiry" variant="light" arrow>Discuss a Partnership</Button>
+          <div className="mt-6 sm:mt-8 flex justify-center">
+            <Button href="#contact" variant="light" arrow className="w-full sm:w-auto">Discuss a Partnership</Button>
           </div>
         </div>
       </Container>
