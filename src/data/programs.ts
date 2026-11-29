@@ -121,7 +121,7 @@ export const programs: Program[] = [
       "Reduce first-time surprises in assessments and interviews",
     ],
     format: "Company-focused preparation sprints scheduled before the drive calendar.",
-    note: "Skillnest is not affiliated with, endorsed by or a recruiting partner of any company named here. Names are used only to describe the kind of test preparation offered.",
+    note: "edXspace is not affiliated with, endorsed by or a recruiting partner of any company named here. Names are used only to describe the kind of test preparation offered.",
   },
 ];
 

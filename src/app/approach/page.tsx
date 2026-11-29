@@ -9,9 +9,9 @@ import { engagementProcess } from "@/data/content";
 export const metadata: Metadata = {
   title: "Our Approach",
   description:
-    "How a Skillnest institutional engagement works, from initial consultation and student assessment to training execution and final performance reporting.",
+    "How an edXspace institutional engagement works, from initial consultation and student assessment to training execution and final performance reporting.",
   alternates: { canonical: "/approach" },
-  openGraph: { title: "Our Approach – Skillnest", description: "An end-to-end, measurable engagement process for colleges." },
+  openGraph: { title: "Our Approach – edXspace", description: "An end-to-end, measurable engagement process for colleges." },
 };
 
 export default function ApproachPage() {
@@ -36,13 +36,13 @@ export default function ApproachPage() {
             <li key={s.title} className="relative">
               {/* connector line to next step (desktop) */}
               {i % 4 !== 3 && (
-                <span aria-hidden="true" className="absolute left-12 right-[-1.5rem] top-6 hidden h-px bg-teal/35 lg:block" />
+                <span aria-hidden="true" className="absolute left-12 right-[-1.5rem] top-6 hidden h-px bg-violet/30 lg:block" />
               )}
               <Reveal delay={(i % 4) * 0.06} className="h-full">
                 <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-navy font-display text-base font-bold text-white ring-4 ring-white">{i + 1}</div>
                 <h3 className="mt-4 text-base font-bold text-navy">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
-                <p className="mt-4 inline-flex items-center gap-2 rounded-md bg-teal/10 px-2.5 py-1.5 text-xs font-semibold text-teal-dark">
+                <p className="mt-4 inline-flex items-center gap-2 rounded-md bg-violet-subtle border border-violet-border/60 px-2.5 py-1.5 text-xs font-semibold text-violet-dark">
                   <Icon name="file" className="h-3.5 w-3.5" />
                   Output: {s.output}
                 </p>
@@ -60,17 +60,17 @@ export default function ApproachPage() {
               <h3 className="text-lg font-bold text-navy">What the college provides</h3>
               <ul className="mt-5 space-y-3 text-sm text-muted">
                 {["A single point of contact, typically the Training & Placement Officer", "Classrooms and basic infrastructure for sessions", "Batch lists, timetable windows and attendance support", "Access to students for baseline and final assessments"].map((t) => (
-                  <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" strokeWidth={2.4} />{t}</li>
+                  <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-violet-dark" strokeWidth={2.4} />{t}</li>
                 ))}
               </ul>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="h-full rounded-2xl bg-navy p-8 text-white">
-              <h3 className="text-lg font-bold">What Skillnest provides</h3>
+              <h3 className="text-lg font-bold">What edXspace provides</h3>
               <ul className="mt-5 space-y-3 text-sm text-white/80">
                 {["Curriculum design and session plans", "Qualified instructors and teaching materials", "Assessments, practice tests and mock placement tests", "Attendance records and performance reports"].map((t) => (
-                  <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-teal-light" strokeWidth={2.4} />{t}</li>
+                  <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-amber-light" strokeWidth={2.4} />{t}</li>
                 ))}
               </ul>
             </div>

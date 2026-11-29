@@ -30,8 +30,8 @@ const students = [
 const distribution = [
   { band: "Critical (<40%)", count: 4, pct: "10%", color: "bg-red-400" },
   { band: "Developing (40–60%)", count: 11, pct: "27.5%", color: "bg-amber-400" },
-  { band: "Drive Ready (60–75%)", count: 17, pct: "42.5%", color: "bg-teal" },
-  { band: "High Performer (75%+)", count: 8, pct: "20%", color: "bg-teal-dark" },
+  { band: "Drive Ready (60–75%)", count: 17, pct: "42.5%", color: "bg-violet" },
+  { band: "High Performer (75%+)", count: 8, pct: "20%", color: "bg-violet-dark" },
 ];
 
 export default function Dashboard() {
@@ -51,7 +51,7 @@ export default function Dashboard() {
             Institutional TPO Portal • Batch Assessment Analytics
           </span>
         </div>
-        <span className="rounded-full bg-teal/20 text-teal-light px-2.5 py-0.5 text-[0.65rem] sm:text-[0.7rem] font-semibold uppercase tracking-wider">
+        <span className="rounded-full bg-amber/20 text-amber-light px-2.5 py-0.5 text-[0.65rem] sm:text-[0.7rem] font-semibold uppercase tracking-wider">
           Sample Report Preview
         </span>
       </div>
@@ -68,11 +68,11 @@ export default function Dashboard() {
         </div>
         <div className="rounded-xl border border-line/70 bg-white p-2.5 sm:p-3 text-center shadow-xs">
           <p className="text-[0.65rem] sm:text-[0.7rem] font-semibold uppercase tracking-wider text-muted">Avg. Final</p>
-          <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-teal-dark">72.2%</p>
+          <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-violet-dark">72.2%</p>
         </div>
         <div className="rounded-xl border border-line/70 bg-white p-2.5 sm:p-3 text-center shadow-xs">
           <p className="text-[0.65rem] sm:text-[0.7rem] font-semibold uppercase tracking-wider text-muted">Net Improvement</p>
-          <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-teal-dark">+32.6 pts</p>
+          <p className="mt-0.5 font-display text-base sm:text-lg font-bold text-amber">+32.6 pts</p>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export default function Dashboard() {
             onClick={() => setActiveTab("mastery")}
             className={`shrink-0 rounded-lg sm:rounded-none border-b-2 px-3 py-2 text-xs font-semibold transition-all ${
               activeTab === "mastery"
-                ? "border-teal-dark bg-teal/5 text-teal-dark sm:bg-transparent"
+                ? "border-violet-dark bg-violet/5 text-violet-dark sm:bg-transparent"
                 : "border-transparent text-muted hover:text-navy hover:bg-surface sm:hover:bg-transparent"
             }`}
           >
@@ -95,7 +95,7 @@ export default function Dashboard() {
             onClick={() => setActiveTab("readiness")}
             className={`shrink-0 rounded-lg sm:rounded-none border-b-2 px-3 py-2 text-xs font-semibold transition-all ${
               activeTab === "readiness"
-                ? "border-teal-dark bg-teal/5 text-teal-dark sm:bg-transparent"
+                ? "border-violet-dark bg-violet/5 text-violet-dark sm:bg-transparent"
                 : "border-transparent text-muted hover:text-navy hover:bg-surface sm:hover:bg-transparent"
             }`}
           >
@@ -106,7 +106,7 @@ export default function Dashboard() {
             onClick={() => setActiveTab("roster")}
             className={`shrink-0 rounded-lg sm:rounded-none border-b-2 px-3 py-2 text-xs font-semibold transition-all ${
               activeTab === "roster"
-                ? "border-teal-dark bg-teal/5 text-teal-dark sm:bg-transparent"
+                ? "border-violet-dark bg-violet/5 text-violet-dark sm:bg-transparent"
                 : "border-transparent text-muted hover:text-navy hover:bg-surface sm:hover:bg-transparent"
             }`}
           >
@@ -127,7 +127,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex gap-3 text-[0.65rem] sm:text-[0.7rem] text-muted">
                   <span className="flex items-center gap-1.5"><span className="h-2 w-2.5 rounded-full bg-navy/35" />Baseline</span>
-                  <span className="flex items-center gap-1.5"><span className="h-2 w-2.5 rounded-full bg-teal" />Final Assessment</span>
+                  <span className="flex items-center gap-1.5"><span className="h-2 w-2.5 rounded-full bg-violet" />Final Assessment</span>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ export default function Dashboard() {
                   <li key={t.name}>
                     <div className="flex flex-col sm:flex-row sm:justify-between text-xs font-medium text-ink gap-0.5">
                       <span>{t.name}</span>
-                      <span className="font-semibold text-teal-dark">
+                      <span className="font-semibold text-violet-dark">
                         {t.before}% → {t.after}% <span className="ml-1 text-[0.65rem] sm:text-[0.7rem] text-muted">({t.delta})</span>
                       </span>
                     </div>
@@ -145,7 +145,7 @@ export default function Dashboard() {
                         <div className="bar-grow h-2 rounded-full bg-navy/30" style={{ width: `${t.before}%` }} />
                       </div>
                       <div className="h-2 rounded-full bg-surface">
-                        <div className="bar-grow h-2 rounded-full bg-teal" style={{ width: `${t.after}%`, animationDelay: "0.15s" }} />
+                        <div className="bar-grow h-2 rounded-full bg-violet" style={{ width: `${t.after}%`, animationDelay: "0.15s" }} />
                       </div>
                     </div>
                   </li>
@@ -207,10 +207,10 @@ export default function Dashboard() {
                     <div className="text-left sm:text-right text-xs">
                       <span className="text-muted text-[0.7rem]">Base: {r.readyBefore}%</span>
                       <span className="mx-1 text-muted">•</span>
-                      <span className="text-teal-dark font-bold">Final: {r.readyAfter}%</span>
+                      <span className="text-violet-dark font-bold">Final: {r.readyAfter}%</span>
                     </div>
                     <div className="w-24 sm:w-32 h-2.5 bg-surface rounded-full overflow-hidden border border-line shrink-0">
-                      <div className="h-full bg-teal rounded-full" style={{ width: `${r.readyAfter}%` }} />
+                      <div className="h-full bg-violet rounded-full" style={{ width: `${r.readyAfter}%` }} />
                     </div>
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export default function Dashboard() {
                 <h3 className="text-xs sm:text-sm font-bold text-navy">Sample Student Performance Roster</h3>
                 <p className="text-[0.7rem] sm:text-xs text-muted">Granular tracking available to department heads</p>
               </div>
-              <span className="text-[0.7rem] sm:text-xs text-teal-dark font-semibold">6 sample records</span>
+              <span className="text-[0.7rem] sm:text-xs text-violet-dark font-semibold">6 sample records</span>
             </div>
 
             {/* Mobile Candidate Cards (Zero horizontal scroll needed!) */}
@@ -245,18 +245,18 @@ export default function Dashboard() {
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-muted">
-                      Base: <span className="font-medium text-navy">{s.baseline}%</span> → Final: <span className="font-bold text-teal-dark">{s.final}%</span>
+                      Base: <span className="font-medium text-navy">{s.baseline}%</span> → Final: <span className="font-bold text-violet-dark">{s.final}%</span>
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs font-bold text-teal-dark block">{s.change}</span>
+                    <span className="text-xs font-bold text-violet-dark block">{s.change}</span>
                     <span
                       className={`inline-block mt-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold ${
                         s.status === "Advanced Ready"
-                          ? "bg-purple-100 text-purple-800"
+                          ? "bg-amber-100 text-amber-900 border border-amber-200"
                           : s.status === "Drive Ready"
-                          ? "bg-teal/15 text-teal-dark"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-violet-subtle text-violet-dark border border-violet-border"
+                          : "bg-slate-100 text-slate-700 border border-slate-200"
                       }`}
                     >
                       {s.status}
@@ -286,15 +286,15 @@ export default function Dashboard() {
                       <td className="py-2.5 text-muted">{s.branch}</td>
                       <td className="py-2.5 text-center text-muted">{s.baseline}%</td>
                       <td className="py-2.5 text-center font-bold text-navy">{s.final}%</td>
-                      <td className="py-2.5 text-center font-semibold text-teal-dark">{s.change}</td>
+                      <td className="py-2.5 text-center font-semibold text-violet-dark">{s.change}</td>
                       <td className="py-2.5 text-right">
                         <span
                           className={`inline-block rounded-full px-2 py-0.5 text-[0.65rem] font-semibold ${
                             s.status === "Advanced Ready"
-                              ? "bg-purple-100 text-purple-800"
+                              ? "bg-amber-100 text-amber-900 border border-amber-200"
                               : s.status === "Drive Ready"
-                              ? "bg-teal/15 text-teal-dark"
-                              : "bg-amber-100 text-amber-800"
+                              ? "bg-violet-subtle text-violet-dark border border-violet-border"
+                              : "bg-slate-100 text-slate-700 border border-slate-200"
                           }`}
                         >
                           {s.status}
@@ -312,7 +312,7 @@ export default function Dashboard() {
       {/* Footer Disclaimer */}
       <figcaption className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-line bg-surface px-4 sm:px-5 py-3 text-[0.7rem] sm:text-xs text-muted">
         <span>Sample dashboard preview showing the depth of reporting provided to college management.</span>
-        <span className="font-semibold text-teal-dark flex items-center gap-1 shrink-0">
+        <span className="font-semibold text-violet-dark flex items-center gap-1 shrink-0">
           <Icon name="file" className="h-3.5 w-3.5" /> PDF &amp; CSV Export Ready
         </span>
       </figcaption>

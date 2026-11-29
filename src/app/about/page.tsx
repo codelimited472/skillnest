@@ -9,9 +9,9 @@ import { principles } from "@/data/content";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Skillnest is an institutional training partner helping colleges close the gap between classroom education and industry recruitment expectations.",
+    "edXspace is an institutional training partner helping colleges close the gap between classroom education and industry recruitment expectations.",
   alternates: { canonical: "/about" },
-  openGraph: { title: "About Skillnest", description: "An institutional training partner for employability and placement readiness." },
+  openGraph: { title: "About edXspace", description: "An institutional training partner for employability and placement readiness." },
 };
 
 export default function AboutPage() {
@@ -25,16 +25,16 @@ export default function AboutPage() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <SectionHeading eyebrow="Our Story" title="Why Skillnest exists" />
+          <SectionHeading eyebrow="Our Story" title="Why edXspace exists" />
           <Reveal className="space-y-4 text-base leading-relaxed text-muted">
             <p>
-              Skillnest is a new initiative built around a simple observation: many capable students struggle in
+              edXspace is a dedicated initiative built around a simple observation: many capable students struggle in
               recruitment not because they lack ability, but because nobody has prepared them for the format of
               aptitude tests, technical rounds, group discussions and interviews.
             </p>
             <p>
               Colleges want to support their students, but building and managing a placement-training team is
-              difficult. Skillnest exists to be that team: a reliable external partner that plans, delivers and
+              difficult. edXspace exists to be that team: a reliable external partner that plans, delivers and
               measures training, so that the placement cell can focus on its students and recruiters.
             </p>
             <p className="text-sm">
@@ -58,7 +58,7 @@ export default function AboutPage() {
           ].map((b, i) => (
             <Reveal key={b.label} delay={i * 0.08}>
               <div className={`h-full rounded-2xl p-8 sm:p-10 ${i === 0 ? "bg-navy text-white" : "bg-white ring-1 ring-line"}`}>
-                <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${i === 0 ? "text-teal-light" : "text-teal-dark"}`}>{b.label}</p>
+                <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${i === 0 ? "text-amber-light" : "text-violet-dark"}`}>{b.label}</p>
                 <p className={`mt-4 font-display text-xl font-semibold leading-snug sm:text-2xl ${i === 0 ? "" : "text-navy"}`}>{b.text}</p>
               </div>
             </Reveal>
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {principles.map((p, i) => (
             <li key={p.title} className="bg-white p-8">
-              <span className="font-display text-3xl font-bold text-teal/40">0{i + 1}</span>
+              <span className="font-display text-3xl font-bold text-violet/30">0{i + 1}</span>
               <h3 className="mt-3 text-lg font-bold text-navy">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
             </li>
@@ -121,7 +121,7 @@ export default function AboutPage() {
               training alongside the curriculum helps students turn what they know into what employers can see.
             </p>
             <p>
-              Skillnest does not replace the college&apos;s teaching. It complements it, working as a professional
+              edXspace does not replace the college&apos;s teaching. It complements it, working as a professional
               institutional partner.
             </p>
           </Reveal>

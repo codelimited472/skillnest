@@ -6,9 +6,9 @@ import {
 } from "@/components/sections/HomeSections";
 
 export const metadata: Metadata = {
-  title: { absolute: "Skillnest – Campus Employability & Placement Training for Colleges" },
+  title: { absolute: "edXspace – Campus Employability & Placement Training for Colleges" },
   description:
-    "Skillnest partners with colleges to deliver customized aptitude, technical and soft-skills training, with assessments and performance reports for management and placement cells.",
+    "edXspace partners with colleges to deliver customized aptitude, technical and soft-skills training, with assessments and performance reports for management and placement cells.",
   alternates: { canonical: "/" },
 };
 

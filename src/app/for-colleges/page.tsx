@@ -9,9 +9,9 @@ import { collegeFaq } from "@/data/content";
 export const metadata: Metadata = {
   title: "For Colleges",
   description:
-    "For principals, management and Training & Placement Officers: how Skillnest customizes programs, selects instructors, coordinates schedules and reports student performance.",
+    "For principals, management and Training & Placement Officers: how edXspace customizes programs, selects instructors, coordinates schedules and reports student performance.",
   alternates: { canonical: "/for-colleges" },
-  openGraph: { title: "For Colleges – Skillnest", description: "Request a customized training proposal for your institution." },
+  openGraph: { title: "For Colleges – edXspace", description: "Request a customized training proposal for your institution." },
 };
 
 export default function ForCollegesPage() {
@@ -33,7 +33,7 @@ export default function ForCollegesPage() {
               <Reveal delay={(i % 2) * 0.07} className="h-full">
                 <article className="h-full rounded-2xl border border-line p-7">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal-dark">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-subtle text-violet-dark border border-violet-border/60">
                       <Icon name={f.icon} className="h-5 w-5" />
                     </span>
                     <h3 className="text-lg font-bold text-navy">{f.q}</h3>
@@ -55,7 +55,7 @@ export default function ForCollegesPage() {
             { t: "Attendance records", d: "Session-wise attendance so participation is visible to the college.", icon: "clipboard" as const },
           ].map((r) => (
             <li key={r.t} className="rounded-2xl bg-white p-7 ring-1 ring-line">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy text-teal-light"><Icon name={r.icon} className="h-5 w-5" /></span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy text-amber-light"><Icon name={r.icon} className="h-5 w-5" /></span>
               <h3 className="mt-4 font-bold text-navy">{r.t}</h3>
               <p className="mt-1.5 text-sm text-muted">{r.d}</p>
             </li>
@@ -73,7 +73,7 @@ export default function ForCollegesPage() {
             />
             <ul className="mt-8 space-y-3 text-sm text-muted">
               {["No obligation: the first conversation is about understanding your needs", "Programs customized to your calendar and student levels", "Sample reports shared on request"].map((t) => (
-                <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" strokeWidth={2.4} />{t}</li>
+                <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-violet-dark" strokeWidth={2.4} />{t}</li>
               ))}
             </ul>
           </div>

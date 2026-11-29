@@ -147,8 +147,10 @@ export default function Header() {
               href={l.href}
               onClick={(e) => handleScroll(e, l.href)}
               aria-current={isLinkActive(l.href) ? "page" : undefined}
-              className={`rounded-md px-3 py-2 text-[0.92rem] font-medium transition-colors ${
-                isLinkActive(l.href) ? "text-teal-dark font-semibold" : "text-ink/80 hover:text-navy"
+              className={`rounded-lg px-3.5 py-2 text-[0.92rem] font-medium transition-all ${
+                isLinkActive(l.href)
+                  ? "bg-violet-subtle text-violet-dark font-semibold shadow-2xs"
+                  : "text-ink/80 hover:text-navy hover:bg-surface"
               }`}
             >
               {l.label}
@@ -160,7 +162,7 @@ export default function Header() {
           <Link
             href={primaryCta.href}
             onClick={(e) => handleScroll(e, primaryCta.href)}
-            className="hidden min-h-11 items-center rounded-lg bg-teal-dark px-5 text-[0.92rem] font-semibold text-white transition-colors hover:bg-navy sm:inline-flex"
+            className="hidden min-h-11 items-center rounded-lg bg-violet-dark px-5 text-[0.92rem] font-semibold text-white shadow-sm shadow-violet-dark/20 transition-all hover:bg-navy sm:inline-flex"
           >
             {primaryCta.label}
           </Link>
@@ -191,7 +193,7 @@ export default function Header() {
                 onClick={(e) => handleScroll(e, l.href)}
                 aria-current={isLinkActive(l.href) ? "page" : undefined}
                 className={`flex items-center justify-between border-b border-line/80 py-4 text-base font-semibold transition-colors ${
-                  isLinkActive(l.href) ? "text-teal-dark font-bold" : "text-navy hover:text-teal"
+                  isLinkActive(l.href) ? "text-violet-dark font-bold bg-violet-subtle/50 px-3 rounded-lg" : "text-navy hover:text-violet-dark"
                 }`}
               >
                 <span>{l.label}</span>
@@ -201,7 +203,7 @@ export default function Header() {
             <Link
               href={primaryCta.href}
               onClick={(e) => handleScroll(e, primaryCta.href)}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-teal-dark px-5 text-base font-semibold text-white shadow-md shadow-teal-dark/15 transition-colors hover:bg-navy"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-violet-dark px-5 text-base font-semibold text-white shadow-md shadow-violet-dark/20 transition-colors hover:bg-navy"
             >
               {primaryCta.label}
             </Link>

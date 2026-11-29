@@ -68,7 +68,7 @@ export const engagementProcess = [
 
 export const collegeFaq: { q: string; a: string; icon: IconName }[] = [
   {
-    q: "Why partner with Skillnest?",
+    q: "Why partner with edXspace?",
     icon: "flag",
     a: "We give placement cells a structured, measurable programme rather than one-off sessions: a baseline, customised training, regular assessment and a report management can use. Training is delivered by subject-matter instructors without the college having to build a trainer team.",
   },

@@ -7,11 +7,11 @@ import Icon from "./Icon";
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outlineLight";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-teal-dark text-white hover:bg-navy focus-visible:outline-teal",
-  secondary: "border border-navy/20 text-navy bg-white hover:border-navy hover:bg-surface",
-  ghost: "text-teal-dark hover:text-navy px-0",
-  light: "bg-white text-navy hover:bg-teal-light",
-  outlineLight: "border border-white/35 text-white hover:bg-white/10",
+  primary: "bg-violet-dark text-white hover:bg-navy shadow-sm shadow-violet-dark/20 focus-visible:outline-violet",
+  secondary: "border border-line text-navy bg-white hover:border-navy hover:bg-surface shadow-xs",
+  ghost: "text-violet-dark hover:text-navy px-0",
+  light: "bg-white text-navy hover:bg-violet-subtle hover:text-violet-dark shadow-sm",
+  outlineLight: "border border-white/30 text-white hover:bg-white/10 hover:border-white/50",
 };
 
 export default function Button({

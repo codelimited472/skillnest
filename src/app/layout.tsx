@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     default: `${brand.name} – Campus Employability & Placement Training Partner`,
     template: `%s | ${brand.name}`,
   },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
   description:
     "Structured aptitude, technical and employability training for engineering colleges, universities and degree colleges – with assessments and performance reports for management and placement cells.",
   openGraph: {
@@ -28,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f3a",
+  themeColor: "#15132d",
   width: "device-width",
   initialScale: 1,
 };

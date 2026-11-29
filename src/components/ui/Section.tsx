@@ -41,7 +41,7 @@ export function SectionHeading({
   return (
     <Reveal className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
-        <p className={`mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] ${onDark ? "text-teal-light" : "text-teal-dark"}`}>
+        <p className={`mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] ${onDark ? "text-amber-light" : "text-violet-dark"}`}>
           {eyebrow}
         </p>
       )}
@@ -57,7 +57,7 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
     <section className="relative overflow-hidden bg-navy text-white">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
       <Container className="relative py-12 sm:py-20 lg:py-24">
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-light">{eyebrow}</p>
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-amber-light">{eyebrow}</p>
         <h1 className="max-w-3xl text-2xl font-bold leading-[1.15] sm:text-4xl lg:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">{text}</p>
         {children && <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:mt-8">{children}</div>}

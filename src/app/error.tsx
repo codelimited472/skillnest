@@ -10,7 +10,7 @@ export default function Error({ retry }: { error: Error & { digest?: string }; r
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-teal-dark px-5 font-semibold text-white hover:bg-navy"
+        className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-violet-dark px-5 font-semibold text-white shadow-sm hover:bg-navy"
       >
         Try again
       </button>

@@ -16,7 +16,7 @@ import { programs } from "@/data/programs";
 type Status = "idle" | "submitting" | "success" | "not_configured" | "error";
 
 const inputCls =
-  "mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 sm:py-3 text-base sm:text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25 aria-[invalid=true]:border-red-600";
+  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 sm:py-3 text-base sm:text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-violet focus:outline-none focus:ring-2 focus:ring-violet/20 aria-[invalid=true]:border-red-600 transition-all";
 
 export default function EnquiryForm({
   variant,
@@ -91,13 +91,13 @@ export default function EnquiryForm({
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-teal/30 bg-teal/5 p-8 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-dark text-white">
+      <div role="status" className="rounded-2xl border border-violet-border bg-violet-subtle p-8 text-center">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-violet-dark text-white">
           <Icon name="check" className="h-6 w-6" strokeWidth={2.2} />
         </span>
         <h3 className="mt-4 text-xl font-bold text-navy">Thank you – your enquiry has been sent.</h3>
         <p className="mt-2 text-muted">Our team will review it and get back to you.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-semibold text-teal-dark underline underline-offset-4">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-semibold text-violet-dark underline underline-offset-4">
           Send another enquiry
         </button>
       </div>
@@ -140,7 +140,7 @@ export default function EnquiryForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-teal-dark px-6 py-3 font-semibold text-white transition-colors hover:bg-navy disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-violet-dark px-6 py-3 font-semibold text-white shadow-sm shadow-violet-dark/20 transition-all hover:bg-navy disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "submitting" ? (
           <>

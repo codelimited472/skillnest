@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Aptitude, logical reasoning, verbal ability, technical training, soft skills and company-specific placement preparation, delivered as customized programs for colleges.",
   alternates: { canonical: "/programs" },
-  openGraph: { title: "Skillnest Training Programs", description: "Modular placement and employability programs for colleges." },
+  openGraph: { title: "edXspace Training Programs", description: "Modular placement and employability programs for colleges." },
 };
 
 export default function ProgramsPage() {
@@ -44,10 +44,10 @@ export default function ProgramsPage() {
         <Section key={p.slug} id={p.slug} tone={i % 2 === 0 ? "white" : "surface"} className="scroll-mt-32">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal>
-              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-navy text-teal-light">
+              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-navy text-amber-light">
                 <Icon name={p.icon} className="h-7 w-7" />
               </span>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-teal-dark">Program 0{i + 1}</p>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-violet-dark">Program 0{i + 1}</p>
               <h2 className="mt-2 text-3xl font-bold text-navy">{p.fullTitle ?? p.title}</h2>
               <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
               <div className="mt-7">
@@ -79,7 +79,7 @@ export default function ProgramsPage() {
                 <ul className="mt-3 space-y-2">
                   {p.outcomes.map((o) => (
                     <li key={o} className="flex gap-3 text-sm text-ink/90">
-                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" strokeWidth={2.4} />
+                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-violet-dark" strokeWidth={2.4} />
                       {o}
                     </li>
                   ))}
@@ -87,7 +87,7 @@ export default function ProgramsPage() {
               </div>
               {p.note && (
                 <p className="flex gap-2.5 rounded-lg bg-white p-4 text-sm text-muted ring-1 ring-line">
-                  <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" />
+                  <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-violet-dark" />
                   {p.note}
                 </p>
               )}
@@ -101,7 +101,7 @@ export default function ProgramsPage() {
           <h2 className="text-2xl font-bold text-navy">Need a different mix?</h2>
           <p className="mt-3 text-muted">
             Programs are modular. Tell us your students&apos; level and timeline and we will propose a combination that fits. See{" "}
-            <Link href="/approach" className="font-semibold text-teal-dark underline underline-offset-4">how we work</Link>.
+            <Link href="/approach" className="font-semibold text-violet-dark underline underline-offset-4">how we work</Link>.
           </p>
         </div>
       </Section>

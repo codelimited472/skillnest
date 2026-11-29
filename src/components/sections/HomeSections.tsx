@@ -25,7 +25,7 @@ export function FocusStrip() {
                 i === 4 ? "col-span-2 sm:col-span-1" : ""
               }`}
             >
-              <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-teal/10 text-teal-dark">
+              <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-violet-subtle text-violet-dark border border-violet-border/60">
                 <Icon name={a.icon} className="h-5 w-5" />
               </span>
               <span className="text-xs sm:text-sm font-semibold text-navy">{a.label}</span>
@@ -52,12 +52,12 @@ export function AboutSnippet() {
                 className="object-cover"
               />
             </div>
-            <div aria-hidden="true" className="absolute -bottom-2.5 -right-2.5 sm:-bottom-4 sm:-right-4 -z-10 h-full w-full rounded-2xl bg-teal/15" />
+            <div aria-hidden="true" className="absolute -bottom-2.5 -right-2.5 sm:-bottom-4 sm:-right-4 -z-10 h-full w-full rounded-2xl bg-violet/10" />
           </div>
         </Reveal>
         <div>
           <SectionHeading
-            eyebrow="About Skillnest"
+            eyebrow="About edXspace"
             title="Transforming Academic Potential Into Professional Readiness."
           />
           <Reveal delay={0.08}>
@@ -67,7 +67,7 @@ export function AboutSnippet() {
                 employers actually recruit: timed aptitude tests, coding rounds, group discussions and interviews.
               </p>
               <p>
-                Skillnest partners with colleges to close that gap. We design training around each institution&apos;s
+                edXspace partners with colleges to close that gap. We design training around each institution&apos;s
                 students, deliver it through qualified instructors, measure improvement with assessments, and report
                 the results back to management and the placement cell.
               </p>
@@ -99,10 +99,10 @@ export function ProgramsGrid() {
             <Reveal delay={(i % 3) * 0.07} className="h-full">
               <Link
                 href={`/programs#${p.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-xl hover:shadow-navy/5"
+                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 hover:shadow-xl hover:shadow-navy/5"
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-navy text-teal-light">
+                  <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-navy text-amber-light transition-colors duration-200 group-hover:bg-violet-dark group-hover:text-white">
                     <Icon name={p.icon} className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
                   <span className="font-display text-sm font-semibold text-line">0{i + 1}</span>
@@ -114,10 +114,10 @@ export function ProgramsGrid() {
                     <li key={t} className="rounded-full bg-surface px-2.5 sm:px-3 py-1 text-xs font-medium text-ink/80">{t}</li>
                   ))}
                   {p.topics.length > 4 && (
-                    <li className="rounded-full px-1 py-1 text-xs font-medium text-teal-dark">+{p.topics.length - 4} more</li>
+                    <li className="rounded-full px-1 py-1 text-xs font-medium text-violet-dark">+{p.topics.length - 4} more</li>
                   )}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 sm:pt-6 text-xs sm:text-sm font-semibold text-teal-dark">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 sm:pt-6 text-xs sm:text-sm font-semibold text-violet-dark">
                   Topics & outcomes
                   <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -143,7 +143,7 @@ export function Methodology() {
         align="center"
       />
       <ol className="relative mx-auto mt-10 sm:mt-14 max-w-4xl">
-        <div aria-hidden="true" className="absolute bottom-4 left-4 sm:left-5 top-4 w-px bg-teal/30 md:left-1/2" />
+        <div aria-hidden="true" className="absolute bottom-4 left-4 sm:left-5 top-4 w-px bg-violet/30 md:left-1/2" />
         {methodology.map((s, i) => {
           const right = i % 2 === 1;
           return (
@@ -184,7 +184,7 @@ export function Formats() {
           {formats.map((f) => (
             <li key={f.title}>
               <Reveal className="flex gap-4 sm:gap-5 py-4 sm:py-6">
-                <span className="mt-0.5 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal-light">
+                <span className="mt-0.5 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-light">
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
                 <div>
@@ -204,7 +204,7 @@ export function WhyChoose() {
   return (
     <Section tone="surface" id="why-choose">
       <SectionHeading
-        eyebrow="Why Choose Skillnest?"
+        eyebrow="Why Choose edXspace?"
         title="Built around what placement cells actually need"
         text="We act as a dedicated partner to your institution's placement cell, delivering structured preparation that produces measurable campus hiring outcomes."
         align="center"
@@ -213,17 +213,17 @@ export function WhyChoose() {
         {whyChoose.map((w, i) => (
           <li key={w.title} className="h-full">
             <Reveal delay={(i % 4) * 0.05} className="h-full">
-              <div className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-navy/5">
+              <div className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 hover:shadow-lg hover:shadow-navy/5">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal-dark transition-colors duration-300 group-hover:bg-navy group-hover:text-teal-light">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-subtle text-violet-dark transition-colors duration-300 group-hover:bg-navy group-hover:text-amber-light">
                       <Icon name={w.icon} className="h-5 w-5" />
                     </span>
-                    <span className="font-display text-xs font-bold text-muted/50 transition-colors group-hover:text-teal-dark">
+                    <span className="font-display text-xs font-bold text-muted/50 transition-colors group-hover:text-violet-dark">
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-navy transition-colors group-hover:text-teal-dark">
+                  <h3 className="mt-4 text-base font-bold text-navy transition-colors group-hover:text-violet-dark">
                     {w.title}
                   </h3>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted">
@@ -258,13 +258,13 @@ export function Instructors() {
           <SectionHeading
             eyebrow="Our Instructor Network"
             title="Subject-matter experts, held to one standard"
-            text="Skillnest works with experienced subject-matter experts and industry professionals who deliver specialized training programs under a common curriculum and quality framework."
+            text="edXspace works with experienced subject-matter experts and industry professionals who deliver specialized training programs under a common curriculum and quality framework."
           />
           <ul className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
             {instructorPillars.map((p) => (
               <li key={p.title}>
                 <Reveal className="flex gap-3.5 sm:gap-4">
-                  <span className="mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-teal-dark shadow-xs ring-1 ring-line">
+                  <span className="mt-0.5 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-violet-subtle text-violet-dark border border-violet-border/60 shadow-xs">
                     <Icon name={p.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <div>
@@ -297,8 +297,8 @@ export function Assessment() {
           <ol className="mt-6 sm:mt-8 space-y-3 sm:space-y-3.5">
             {assessmentSteps.map((s, i) => (
               <li key={s.title}>
-                <Reveal className="flex gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-xl border border-line/70 bg-white shadow-xs hover:border-teal/30 hover:shadow-sm transition-all">
-                  <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-teal text-white font-display text-xs sm:text-sm font-bold shadow-xs">
+                <Reveal className="flex gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-xl border border-line/70 bg-white shadow-xs hover:border-violet/30 hover:shadow-sm transition-all">
+                  <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-violet-dark text-white font-display text-xs sm:text-sm font-bold shadow-xs">
                     {i + 1}
                   </span>
                   <div>
@@ -317,12 +317,11 @@ export function Assessment() {
 }
 
 export function ContactSection() {
-  const { contact, social } = brand;
+  const { contact } = brand;
   const rows: { icon: UiIconName; label: string; value: string; href?: string }[] = [
     { icon: "mail", label: "Email", value: contact.email, href: contact.emailHref || undefined },
     { icon: "phone", label: "Phone", value: contact.phone, href: contact.phoneHref || undefined },
     { icon: "pin", label: "Location", value: contact.location },
-    { icon: "linkedin", label: "LinkedIn", value: social.linkedin ? "Follow us on LinkedIn" : "LinkedIn Profile", href: social.linkedin || undefined },
   ];
 
   return (
@@ -342,18 +341,18 @@ export function ContactSection() {
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-navy">Campus Partnerships & Enquiries</h3>
             <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-muted">
-              Partner with Skillnest to equip your students with practical aptitude, technical problem solving, and interview confidence to clear campus placement drives.
+              Partner with edXspace to equip your students with practical aptitude, technical problem solving, and interview confidence to clear campus placement drives.
             </p>
             <ul className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
               {rows.map((r) => (
                 <li key={r.label} className="flex gap-3 sm:gap-4">
-                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-navy text-teal-light">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-navy text-amber-light">
                     <Icon name={r.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <div>
                     <p className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</p>
                     {r.href ? (
-                      <a href={r.href} className="text-xs sm:text-sm font-medium text-navy hover:text-teal-dark break-all sm:break-normal" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <a href={r.href} className="text-xs sm:text-sm font-medium text-navy hover:text-violet-dark break-all sm:break-normal" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                         {r.value}
                       </a>
                     ) : (
@@ -364,8 +363,8 @@ export function ContactSection() {
               ))}
             </ul>
           </div>
-          <div className="mt-6 sm:mt-8 rounded-xl border border-teal/20 bg-teal/5 p-4 sm:p-5 text-xs sm:text-sm text-muted">
-            <strong className="font-semibold text-teal-dark">For Principals & Placement Cells:</strong> We design custom modules aligned with your academic calendar, conduct baseline assessments, and provide transparent progress reports.
+          <div className="mt-6 sm:mt-8 rounded-xl border border-amber/25 bg-amber-subtle/80 p-4 sm:p-5 text-xs sm:text-sm text-muted">
+            <strong className="font-semibold text-amber-900">For Principals & Placement Cells:</strong> We design custom modules aligned with your academic calendar, conduct baseline assessments, and provide transparent progress reports.
           </div>
         </aside>
       </div>
@@ -378,12 +377,15 @@ export function CtaBand() {
     <section className="bg-navy text-white">
       <Container className="relative py-12 sm:py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">Let&apos;s Build a More Employable Generation Together.</h2>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-white/75">
-            Partner with Skillnest to equip your students with the skills and confidence needed to succeed in their careers.
+          <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+            Ready to elevate your campus placement outcomes?
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">
+            Partner with edXspace to design a customized training program tailored to your students&apos; curriculum, academic calendar, and recruitment targets.
           </p>
-          <div className="mt-6 sm:mt-8 flex justify-center">
-            <Button href="#contact" variant="light" arrow className="w-full sm:w-auto">Discuss a Partnership</Button>
+          <div className="mt-8 flex flex-col gap-3 justify-center sm:flex-row">
+            <Button href="/for-colleges#enquiry" variant="light" arrow className="w-full sm:w-auto">Request a Training Proposal</Button>
+            <Button href="/contact" variant="outlineLight" className="w-full sm:w-auto">Speak to Our Academic Team</Button>
           </div>
         </div>
       </Container>

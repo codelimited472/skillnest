@@ -9,24 +9,25 @@
  */
 
 export const brand = {
-  name: "Skillnest",
-  /** Wordmark split so the second part can be highlighted. Set accent to "" for a single-colour name. */
-  wordmark: { main: "Skill", accent: "nest" },
+  name: "edXspace",
+  domain: "edxspace.com",
+  /** Wordmark components: unified single word edXspace */
+  wordmark: { prefix: "ed", highlight: "X", suffix: "space" },
   legalName: "[Registered company name]",
   copyrightYear: 2026,
   tagline: "Bridging the gap between academic learning and industry expectations.",
   shortDescription:
     "A structured employability and placement-training partner for engineering colleges, universities and degree colleges.",
   /** Public site URL – set NEXT_PUBLIC_SITE_URL in Vercel for correct canonical/OG URLs. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://skillnest.example",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://edxspace.com",
   contact: {
-    email: "[contact@yourdomain.com]",
-    phone: "[+91 00000 00000]",
-    location: "[City, State, India]",
-    address: "[Office address]",
-    /** Set real values (e.g. "hello@skillnest.in") to turn placeholders into live mailto:/tel: links. */
-    emailHref: "" as string,
-    phoneHref: "" as string,
+    email: "contact@edxspace.com",
+    phone: "9916635315",
+    location: "HSR Layout, Bangalore",
+    address: "HSR Layout, Bangalore",
+    /** Set real values (e.g. "hello@edxspace.in") to turn placeholders into live mailto:/tel: links. */
+    emailHref: "mailto:contact@edxspace.com",
+    phoneHref: "tel:+919916635315",
   },
   social: {
     /** Leave "" to show a non-clickable "coming soon" placeholder. Add full URLs to activate. */

@@ -1,8 +1,6 @@
-# Skillnest – Institutional Website
+# edxspace – Institutional Website
 
 Corporate website for a B2B campus employability and placement-training company, built for Next.js, TypeScript and Tailwind CSS, ready for Vercel.
-
-> **Skillnest is a working name.** Everything brand-related is centralised so it can be changed in minutes (see below).
 
 ## Pages
 

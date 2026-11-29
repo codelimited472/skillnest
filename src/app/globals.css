@@ -1,30 +1,67 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   BRAND COLOURS – edit these values to re-theme the whole website.
+   BRAND COLOURS – edXspace Premium Visual Identity
    ------------------------------------------------------------------ */
 :root {
-  --brand-navy: #0b1f3a;
-  --brand-navy-soft: #12305a;
-  --brand-teal: #0e8f8a;
-  --brand-teal-dark: #0a6f6b; /* accessible teal for text on white */
-  --brand-teal-light: #5fd1c8; /* teal for use on navy backgrounds */
-  --brand-ink: #1a2433;
-  --brand-muted: #55627a;
-  --brand-line: #dde3ec;
-  --brand-surface: #f5f7fa;
+  /* Deep Royal Indigo / Midnight Purple (Authoritative dark foundation) */
+  --brand-navy: #15132d;
+  --brand-navy-soft: #221c4b;
+  --brand-royal: #15132d;
+  --brand-royal-soft: #221c4b;
+
+  /* Rich Royal Violet (Secondary brand colour) */
+  --brand-violet: #5c3ce6;
+  --brand-violet-dark: #4625cb;   /* High-contrast accessible text on white (>5.3:1) */
+  --brand-violet-light: #b49bf8;  /* Accessible luminous text on royal indigo (>6.8:1) */
+  --brand-violet-subtle: #f3f0fc; /* Soft ivory-violet tint for badges & icons */
+  --brand-violet-border: #dcd4fa;
+
+  /* Muted Gold / Warm Amber (Selective premium highlights & accents) */
+  --brand-amber: #b46b02;         /* High-contrast amber on light surfaces (>4.6:1) */
+  --brand-amber-light: #f59e0b;   /* Radiant warm amber on dark surfaces */
+  --brand-amber-subtle: #fef7ed;  /* Soft ivory-gold tint for callouts */
+  --brand-amber-border: #f8dfba;
+
+  /* Backwards-compatibility aliases for existing utility classes */
+  --brand-teal: var(--brand-violet);
+  --brand-teal-dark: var(--brand-violet-dark);
+  --brand-teal-light: var(--brand-violet-light);
+
+  /* Primary & Secondary Typography */
+  --brand-ink: #14131b;           /* Deep warm charcoal (replaces harsh #000) */
+  --brand-heading: #151238;       /* Deep royal charcoal for authoritative headings */
+  --brand-muted: #525464;         /* Muted graphite with excellent WCAG AA contrast */
+
+  /* Architectural Surfaces & Lines */
+  --brand-surface: #faf8f5;        /* Soft warm ivory / porcelain */
+  --brand-surface-subtle: #f3efe8; /* Warm stone for alternating rows */
+  --brand-line: #e8e4dc;          /* Warm architectural divider */
 }
 
 @theme inline {
   --color-navy: var(--brand-navy);
   --color-navy-soft: var(--brand-navy-soft);
-  --color-teal: var(--brand-teal);
-  --color-teal-dark: var(--brand-teal-dark);
-  --color-teal-light: var(--brand-teal-light);
+  --color-royal: var(--brand-royal);
+  --color-royal-soft: var(--brand-royal-soft);
+  --color-violet: var(--brand-violet);
+  --color-violet-dark: var(--brand-violet-dark);
+  --color-violet-light: var(--brand-violet-light);
+  --color-violet-subtle: var(--brand-violet-subtle);
+  --color-violet-border: var(--brand-violet-border);
+  --color-teal: var(--brand-violet);
+  --color-teal-dark: var(--brand-violet-dark);
+  --color-teal-light: var(--brand-violet-light);
+  --color-amber: var(--brand-amber);
+  --color-amber-light: var(--brand-amber-light);
+  --color-amber-subtle: var(--brand-amber-subtle);
+  --color-amber-border: var(--brand-amber-border);
   --color-ink: var(--brand-ink);
+  --color-heading: var(--brand-heading);
   --color-muted: var(--brand-muted);
   --color-line: var(--brand-line);
   --color-surface: var(--brand-surface);
+  --color-surface-subtle: var(--brand-surface-subtle);
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
 }
@@ -61,13 +98,13 @@ h1, h2, h3, h4 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-teal);
+  outline: 2px solid var(--brand-violet);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--brand-teal);
+  background: var(--brand-violet);
   color: #fff;
 }
 
